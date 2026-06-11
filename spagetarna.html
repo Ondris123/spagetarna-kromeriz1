@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Špagetárna Kroměříž</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F8F5F0;
+    --ink: #1A1714;
+    --muted: #6B6560;
+    --accent: #8B3A2A;
+    --border: rgba(26,23,20,0.12);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--border), transparent);
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2.5rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .hero-meta-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-meta-value {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 32px;
+    background: var(--border);
+  }
+
+  /* SECTION WRAPPER */
+  section {
+    padding: 6rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--ink);
+  }
+
+  .section-count {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  /* MENU */
+  .menu-day-tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 3rem;
+    scrollbar-width: none;
+  }
+
+  .menu-day-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    padding: 0.75rem 1.25rem;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s, border-color 0.2s;
+    position: relative;
+  }
+
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 500; }
+
+  .day-panel { display: none; }
+  .day-panel.active { display: block; }
+
+  .closed-notice {
+    text-align: center;
+    padding: 4rem 0;
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-style: italic;
+  }
+
+  .menu-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    padding: 0.75rem 1rem;
+    border-left: 2px solid var(--accent);
+    font-style: italic;
+  }
+
+  /* DISH CATEGORIES */
+  .dish-category {
+    margin-bottom: 2.5rem;
+  }
+
+  .dish-category-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .dish {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  .dish:last-child { border-bottom: none; }
+
+  .dish-name {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+    line-height: 1.3;
+  }
+
+  .dish-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 520px;
+  }
+
+  .dish-allergens {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-top: 0.35rem;
+    opacity: 0.7;
+  }
+
+  .dish-price {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--ink);
+    white-space: nowrap;
+    text-align: right;
+    padding-top: 2px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-lead {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .about-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-top: 0.5rem;
+  }
+
+  .about-fact {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .about-fact:last-child { border-bottom: none; }
+
+  .about-fact-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .about-fact-value {
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+
+  .contact-cell {
+    padding: 2rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .contact-cell:last-child { border-right: none; }
+
+  .contact-cell-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-cell-value {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .contact-cell-value a {
+    color: var(--accent);
+    text-decoration: none;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-bottom: 3rem;
+  }
+
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+  }
+
+  .footer-note {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-align: right;
+  }
+
+  /* ALLERGEN LEGEND */
+  .allergen-legend {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.5rem 1.5rem;
+  }
+
+  .allergen-item {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .allergen-num {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* MOBILE */
+  @media (max-width: 640px) {
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1.25rem; }
+    .nav-links li:nth-child(n+3) { display: none; }
+
+    section { padding: 4rem 1.25rem; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-cell { border-right: none; border-bottom: 1px solid var(--border); }
+    .contact-cell:last-child { border-bottom: none; }
+
+    footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+    .footer-note { text-align: center; }
+
+    .dish { grid-template-columns: 1fr auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Špagetárna</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#o-nas">O nás</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <p class="hero-eyebrow">Italská kuchyně · Kroměříž</p>
+    <h1 class="hero-title">Špagetárna<br><em>Kroměříž</em></h1>
+    <p class="hero-sub">Milíčovo náměstí 489/8, 767 01 Kroměříž</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Dnes otevřeno</span>
+        <span class="hero-meta-value">10:30 – 17:00</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Telefon</span>
+        <span class="hero-meta-value">+420 776 007 330</span>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Objednávky</span>
+        <span class="hero-meta-value">Na místě i s sebou</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-header">
+    <h2 class="section-title">Jídelní lístek</h2>
+    <span class="section-count">Čt 11.6 – St 17.6.2026</span>
+  </div>
+
+  <div class="menu-day-tabs">
+    <button class="tab-btn active" data-day="ct">Čtvrtek 11.6</button>
+    <button class="tab-btn" data-day="pa">Pátek 12.6</button>
+    <button class="tab-btn" data-day="so">Sobota 13.6</button>
+    <button class="tab-btn closed" data-day="ne">Neděle 14.6</button>
+    <button class="tab-btn" data-day="po">Pondělí 15.6</button>
+    <button class="tab-btn" data-day="ut">Úterý 16.6</button>
+    <button class="tab-btn" data-day="st">Středa 17.6</button>
+  </div>
+
+  <!-- SHARED MENU TEMPLATE — same dishes all open days -->
+  <template id="menu-template">
+    <p class="menu-note">Objednávky přijímáme i s sebou. Předobjednávky telefonicky: +420 776 007 330</p>
+
+    <div class="dish-category">
+      <p class="dish-category-label">Lasagne</p>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Lasagne alla Bolognese</p>
+          <p class="dish-desc">Tradiční italské lasagne s pomalu vařeným ragú z mletého hovězího a vepřového masa, vrstvami bešamelu a těstovin, zapečené s parmazánem.</p>
+          <p class="dish-allergens">Alergeny: 1, 3, 7, 9</p>
+        </div>
+        <p class="dish-price">175 Kč</p>
+      </div>
+    </div>
+
+    <div class="dish-category">
+      <p class="dish-category-label">Špagety</p>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Spaghetti alla Bolognese</p>
+          <p class="dish-desc">Pomalu vařené ragú z mletého hovězího a vepřového masa, dušené s kořenovou zeleninou a rajčaty, podávané s parmazánem.</p>
+          <p class="dish-allergens">Alergeny: 1, 7, 9</p>
+        </div>
+        <p class="dish-price">159 Kč</p>
+      </div>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Spaghetti alla Burrata</p>
+          <p class="dish-desc">Čerstvé špagety na rajčatovém základu, doplněné krémovou burratou, sušenými rajčaty a bazalkovým pestem.</p>
+          <p class="dish-allergens">Alergeny: 1, 7, 8</p>
+        </div>
+        <p class="dish-price">179 Kč</p>
+      </div>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Spaghetti alla Carbonara</p>
+          <p class="dish-desc">Tradiční římská klasika – špagety v sametové omáčce z rozmíchaných žloutků s vyzrálým sýrem Pecorino a parmazánem, doplněné křupavým guanciale a černým pepřem.</p>
+          <p class="dish-allergens">Alergeny: 1, 3, 7</p>
+        </div>
+        <p class="dish-price">165 Kč</p>
+      </div>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Spaghetti al Pollo</p>
+          <p class="dish-desc">Smetanová omáčka ze čtyř druhů sýrů (parmazán, gorgonzola, pecorino a grana padano) s česnekem a čerstvými bylinkami, podávaná s kuřecím masem.</p>
+          <p class="dish-allergens">Alergeny: 1, 7</p>
+        </div>
+        <p class="dish-price">155 Kč</p>
+      </div>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Spaghetti al Pomodoro</p>
+          <p class="dish-desc">Lehká a osvěžující klasika – špagety s omáčkou z vyzrálých rajčat, mrkve, lilku a papriky, doplněnou olivovým olejem, česnekem a čerstvou bazalkou, posypané parmazánem.</p>
+          <p class="dish-allergens">Alergeny: 1, 7, 9</p>
+        </div>
+        <p class="dish-price">139 Kč</p>
+      </div>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Spaghetti al Pomodoro e Pollo</p>
+          <p class="dish-desc">Lehká a osvěžující klasika – špagety s omáčkou z vyzrálých rajčat, olivového oleje, česneku a čerstvé bazalky, doplněné o šťavnaté kuřecí maso a posypané parmezánem.</p>
+          <p class="dish-allergens">Alergeny: 1, 7, 9</p>
+        </div>
+        <p class="dish-price">155 Kč</p>
+      </div>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Spaghetti al Prosciutto</p>
+          <p class="dish-desc">Špagety s lehkou rajčatovou omáčkou, olivovým olejem, česnekem a čerstvou bazalkou, podávané s jemnými plátky prosciutta a posypané parmazánem.</p>
+          <p class="dish-allergens">Alergeny: 1, 7, 9</p>
+        </div>
+        <p class="dish-price">155 Kč</p>
+      </div>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Spaghetti ai Formaggi</p>
+          <p class="dish-desc">Špagety v krémové omáčce ze směsi italských sýrů, zjemněné smetanou, česnekem a čerstvě mletým pepřem, posypané parmazánem.</p>
+          <p class="dish-allergens">Alergeny: 1, 7</p>
+        </div>
+        <p class="dish-price">145 Kč</p>
+      </div>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Spaghetti Aglio, Olio e Peperoncino</p>
+          <p class="dish-desc">Tradiční italské špagety s jemně orestovaným česnekem a chilli papričkou na olivovém oleji, dochucené čerstvou petrželkou a parmazánem.</p>
+          <p class="dish-allergens">Alergeny: 1, 7</p>
+        </div>
+        <p class="dish-price">139 Kč</p>
+      </div>
+    </div>
+
+    <div class="dish-category">
+      <p class="dish-category-label">Tortellini</p>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Tortellini ai Formaggi</p>
+          <p class="dish-desc">Jemné tortellini plněné lahodnou sýrovou směsí, obalené v krémové sýrové omáčce, zjemněné smetanou, česnekem a čerstvě mletým pepřem, posypané parmazánem.</p>
+          <p class="dish-allergens">Alergeny: 1, 3, 7</p>
+        </div>
+        <p class="dish-price">145 Kč</p>
+      </div>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Tortellini con Carne</p>
+          <p class="dish-desc">Delikátní tortellini plněné jemnou masovou směsí, obalená v omáčce z vyzrálých rajčat, dochucené olivovým olejem, česnekem a čerstvou bazalkou, posypané parmazánem.</p>
+          <p class="dish-allergens">Alergeny: 1, 3, 7, 9</p>
+        </div>
+        <p class="dish-price">145 Kč</p>
+      </div>
+    </div>
+
+    <div class="dish-category">
+      <p class="dish-category-label">Gnocchi</p>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Gnocchi con Pollo e Spinaci</p>
+          <p class="dish-desc">Jemné bramborové gnocchi v krémové sýrové omáčce se špenátem, doplněné kousky kuřecího masa a posypané parmezánem.</p>
+          <p class="dish-allergens">Alergeny: 1, 3, 7</p>
+        </div>
+        <p class="dish-price">165 Kč</p>
+      </div>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Gnocchi al Pomodoro e Pollo</p>
+          <p class="dish-desc">Bramborové gnocchi v lehké rajčatové omáčce z vyzrálých rajčat, olivového oleje, česneku a čerstvé bazalky, doplněné kousky kuřecího masa a posypané parmezánem.</p>
+          <p class="dish-allergens">Alergeny: 1, 3, 7, 9</p>
+        </div>
+        <p class="dish-price">155 Kč</p>
+      </div>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Gnocchi ai Formaggi</p>
+          <p class="dish-desc">Jemné bramborové gnocchi v krémové sýrové omáčce ze směsi italských sýrů, dochucené česnekem a čerstvě mletým pepřem, posypané parmezánem.</p>
+          <p class="dish-allergens">Alergeny: 1, 3, 7</p>
+        </div>
+        <p class="dish-price">145 Kč</p>
+      </div>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Gnocchi ai Formaggi e Pollo</p>
+          <p class="dish-desc">Bramborové gnocchi v krémové sýrové omáčce ze směsi italských sýrů, doplněné kousky kuřecího masa a posypané parmezánem.</p>
+          <p class="dish-allergens">Alergeny: 1, 3, 7</p>
+        </div>
+        <p class="dish-price">155 Kč</p>
+      </div>
+    </div>
+
+    <div class="dish-category">
+      <p class="dish-category-label">Dezert</p>
+
+      <div class="dish">
+        <div>
+          <p class="dish-name">Domácí tiramisu</p>
+          <p class="dish-desc">Piškoty, espresso káva, amaretto, mascarpone, vejce, cukr, smetana ke šlehání, kakao.</p>
+          <p class="dish-allergens">Alergeny: 1, 3, 7</p>
+        </div>
+        <p class="dish-price">65 Kč</p>
+      </div>
+    </div>
+
+    <div class="allergen-legend">
+      <p style="grid-column: 1/-1; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;">Alergeny</p>
+      <span class="allergen-item"><span class="allergen-num">1</span> — obiloviny s lepkem</span>
+      <span class="allergen-item"><span class="allergen-num">3</span> — vejce</span>
+      <span class="allergen-item"><span class="allergen-num">7</span> — mléko a mléčné výrobky</span>
+      <span class="allergen-item"><span class="allergen-num">8</span> — skořápkové plody</span>
+      <span class="allergen-item"><span class="allergen-num">9</span> — celer</span>
+    </div>
+  </template>
+
+  <!-- DAY PANELS -->
+  <div id="day-ct" class="day-panel active"></div>
+  <div id="day-pa" class="day-panel"></div>
+  <div id="day-so" class="day-panel"></div>
+  <div id="day-ne" class="day-panel">
+    <p class="closed-notice">Neděle — restaurace je zavřena.</p>
+  </div>
+  <div id="day-po" class="day-panel"></div>
+  <div id="day-ut" class="day-panel"></div>
+  <div id="day-st" class="day-panel"></div>
+</section>
+
+<!-- O NÁS -->
+<section id="o-nas" style="border-top: 1px solid var(--border);">
+  <div class="section-header">
+    <h2 class="section-title">O nás</h2>
+  </div>
+  <div class="about-grid">
+    <div>
+      <p class="about-lead">Italská pasta připravená s láskou v srdci Kroměříže.</p>
+      <p class="about-text">Vítejte ve Špagetárně na Milíčově náměstí. Nabízíme pečlivě připravená jídla italské kuchyně — od klasické carbonary podle římské tradice po krémová gnocchi se špenátem. Vše připravujeme z čerstvých surovin každý den.</p>
+    </div>
+    <div class="about-facts">
+      <div class="about-fact">
+        <p class="about-fact-label">Otevírací doba</p>
+        <p class="about-fact-value">Po – So: 10:30 – 17:00<br>Ne: zavřeno</p>
+      </div>
+      <div class="about-fact">
+        <p class="about-fact-label">Adresa</p>
+        <p class="about-fact-value">Milíčovo náměstí 489/8<br>767 01 Kroměříž</p>
+      </div>
+      <div class="about-fact">
+        <p class="about-fact-label">Jídla s sebou</p>
+        <p class="about-fact-value">Objednávky přijímáme i s sebou — telefonicky předem nebo na místě.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" style="border-top: 1px solid var(--border);">
+  <div class="section-header">
+    <h2 class="section-title">Kontakt</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-cell">
+      <p class="contact-cell-label">Telefon</p>
+      <p class="contact-cell-value"><a href="tel:+420776007330">+420 776 007 330</a></p>
+    </div>
+    <div class="contact-cell">
+      <p class="contact-cell-label">Adresa</p>
+      <p class="contact-cell-value">Milíčovo náměstí 489/8<br>767 01 Kroměříž</p>
+    </div>
+    <div class="contact-cell">
+      <p class="contact-cell-label">Předobjednávky</p>
+      <p class="contact-cell-value">Telefonicky na čísle<br><a href="tel:+420776007330">+420 776 007 330</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-logo">Špagetárna Kroměříž</p>
+  <p class="footer-note">Milíčovo náměstí 489/8 · 767 01 Kroměříž<br>Po – So 10:30 – 17:00</p>
+</footer>
+
+<script>
+  const template = document.getElementById('menu-template');
+  const openDays = ['ct', 'pa', 'so', 'po', 'ut', 'st'];
+
+  openDays.forEach(day => {
+    const panel = document.getElementById('day-' + day);
+    if (panel) panel.appendChild(template.content.cloneNode(true));
+  });
+
+  const tabs = document.querySelectorAll('.tab-btn');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('day-' + btn.dataset.day).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
